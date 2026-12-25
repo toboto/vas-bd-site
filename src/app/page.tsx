@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AudioLines,
   Play,
@@ -71,13 +71,35 @@ const faqs = [
 export default function Home() {
   const [active, setActive] = useState(0);
   const [menu, setMenu] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    const dismissOutside = (event: Event) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenu(false);
+    };
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenu(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [menu]);
   const feature = capabilities[active];
   const FeatureIcon = feature.icon;
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" ref={headerRef}>
         <div className="shell header-inner">
-          <a href="#" className="brand" aria-label="米米智能外呼首页">
+          <a href="#" className="brand" aria-label="米米智能外呼首页" onClick={() => setMenu(false)}>
             <span className="brand-mark">
               <AudioLines strokeWidth={1.5} />
             </span>
@@ -85,7 +107,7 @@ export default function Home() {
               米米<span className="brand-sub">智能外呼</span>
             </span>
           </a>
-          <nav aria-label="主导航" className={menu ? "navigation open" : "navigation"}>
+          <nav id="main-navigation" aria-label="主导航" className={menu ? "navigation open" : "navigation"}>
             {[
               ["产品优势", "#product"],
               ["场景试听", "#listen"],
@@ -97,12 +119,14 @@ export default function Home() {
               </a>
             ))}
           </nav>
-          <a href="#listen" className="button primary header-cta">
+          <a href="#listen" className="button primary header-cta" onClick={() => setMenu(false)}>
             <Headphones size={17} strokeWidth={1.5} />
             试听实际对话
           </a>
           <button
             className="mobile-menu"
+            ref={menuButton}
+            aria-controls="main-navigation"
             onClick={() => setMenu(!menu)}
             aria-expanded={menu}
             aria-label={menu ? "收起导航" : "展开导航"}
@@ -162,7 +186,7 @@ export default function Home() {
               </span>
               <div>
                 <strong>{title}</strong>
-                <span>{short}</span>
+                <span>{short.replace("，", "，\n")}</span>
               </div>
             </div>
           ))}
@@ -177,7 +201,7 @@ export default function Home() {
             </div>
             <RecordingStudio />
             <p className="recording-note">
-              以下为产品场景录音，内容由米米科技提供。实际对话表现与场景配置及使用环境有关。
+              以上为产品场景录音，内容由米米科技提供。实际对话表现与场景配置及使用环境有关。
             </p>
           </div>
         </section>
@@ -186,7 +210,9 @@ export default function Home() {
           <div className="shell">
             <div className="section-heading">
               <p className="eyebrow">不止拨出电话</p>
-              <h2>从一声“您好”，到一条有价值的线索</h2>
+              <h2>
+                从一声“您好”，<span>到一条有价值的线索</span>
+              </h2>
               <p>让客户触达、自然沟通与线索整理，连接成一套工作方式。</p>
             </div>
             <div className="feature-tabs" role="tablist" aria-label="产品优势">
