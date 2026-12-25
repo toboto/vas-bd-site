@@ -71,7 +71,9 @@
       0.299,
       0.08,
       0.08
-    ]
+    ],
+    "version": 1,
+    "sha256": "65cc6d061af9a7f23b0112791178f7527cc13e9795885c01502177febcb6c38f"
   },
   {
     "id": "service-follow-up",
@@ -145,7 +147,9 @@
       0.418,
       0.535,
       0.752
-    ]
+    ],
+    "version": 1,
+    "sha256": "baa9d37c07dfa36a28f5acbd305661abaab3c35f6fddcffa0928cc1dc0f34866"
   },
   {
     "id": "campaign-notice",
@@ -219,7 +223,9 @@
       0.588,
       0.368,
       0.32
-    ]
+    ],
+    "version": 1,
+    "sha256": "ae60c33b61b17517fc43164dea7d8b5669c5f5905ce150ad4159ecffa0cfbc37"
   },
   {
     "id": "customer-recall-booked",
@@ -293,7 +299,9 @@
       0.433,
       0.08,
       0.08
-    ]
+    ],
+    "version": 1,
+    "sha256": "de3f7b76f79bffab2034b599c2b8f1dc814b586d4472b1d92ca0ef60be3623cc"
   },
   {
     "id": "customer-recall-unfamiliar",
@@ -367,7 +375,9 @@
       0.433,
       0.08,
       0.08
-    ]
+    ],
+    "version": 1,
+    "sha256": "01c2fffc0bce1b4101bfbf287bf443edbbc4463e416112036009d391b1337f2a"
   },
   {
     "id": "maintenance-reminder",
@@ -441,7 +451,9 @@
       0.08,
       0.08,
       0.08
-    ]
+    ],
+    "version": 1,
+    "sha256": "8f324fbec6d5fb0b594aee70c8fdd7795ba1ebe3c3c039d226382ad0adb6299b"
   },
   {
     "id": "dcc-booked",
@@ -515,6 +527,8 @@
       0.609,
       0.08,
       0.08
-    ]
+    ],
+    "version": 1,
+    "sha256": "4dddc7352e82d98e524968ef9ea0027e47abafdc7d0a8a8c2e2409ca731b79f5"
   }
 ]

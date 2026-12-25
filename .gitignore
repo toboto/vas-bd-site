@@ -13,6 +13,19 @@ output/
 site.zip
 
 # Keep call recordings out of this public repository.
-/public/audio/
-*.mp3
-*.wav
+audio/
+*.[mM][pP]3
+*.[wW][aA][vV]
+*.[mM]4[aA]
+*.[aA][aA][cC]
+*.[fF][lL][aA][cC]
+*.[oO][gG][gG]
+*.[oO][pP][uU][sS]
+*.[mM][pP]4
+*.[wW][eE][bB][mM]
+*.[aA][mM][rR]
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz

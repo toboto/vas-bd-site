@@ -2,6 +2,17 @@
 
 [vas-bd-site](https://github.com/toboto/vas-bd-site) 是面向汽车服务门店的产品展示和场景录音试听站。使用 Next.js、React 和 TypeScript，构建后只需静态文件服务器。页面不调用真实外呼接口。
 
+## 参与开发
+
+请先阅读 [协作规范](CONTRIBUTING.md) 和 [Agent 说明](AGENTS.md)。使用自己的账号和完整的干净克隆，在 fork 的任务分支提交修改。项目负责人审核后才能合并到 `main`。不要授权 Agent 使用项目负责人的 Git 凭据或生产服务器账户。
+
+仅在核对过本项目的钩子内容后，启用仓库级推送前检查。已有本地钩子时请先整合，避免覆盖。
+
+```sh
+git config --local core.hooksPath .githooks
+python3 -I -B scripts/audio_policy.py --head "$(git rev-parse HEAD)"
+```
+
 ## 本地开发
 
 使用 Node.js 22 或 24 和 npm。在项目根目录运行以下命令。
@@ -30,10 +41,10 @@ npm run preview
 | 场景标题、分类、路径、秒数和波形 | [src/data/recordings.json](src/data/recordings.json) |
 | 产品图和产品介绍 | `public/images/product-hero.webp`、`public/product-introduction.pdf` |
 
-录音单独管理。要在本机试听，将审核过的 MP3 按清单放入 `public/audio/`，再构建或启动开发服务。仅克隆仓库不含这 7 个文件，页面可以构建，试听需要另备录音。替换内容时同步更新时长和波形，试听时检查切换、暂停、拖动进度和倍速播放。
+录音单独管理。克隆后无需录音即可构建。开发和 CI 只使用运行时生成的合成样本，真实通话不要放进工作区。试听时可在独立的临时预览目录映射合成样本，检查切换、暂停、拖动进度和倍速播放。
 
-不要提交录音或直接分享本机构建的 `out/`，其中会包含本地录音。正式发布由脚本打包，发布包只包含网页、图片、PDF 和所需音频的文件名。
+不要分享本地 `out/`。发布包只接受批准的静态资源和录音清单，包含音频时会失败。录音审批台账保留在服务器。参见[录音交接与校验](docs/recordings.md)。
 
 ## 发布
 
-推送到 `main` 或提交 PR 会运行 [Site 工作流](.github/workflows/site.yml)。默认不自动发布。服务器准备、手动发布、开启自动发布和回滚步骤见[部署说明](docs/deploy.md)。
+推送到 `main` 或提交 PR 会运行 [Site 工作流](.github/workflows/site.yml) 的 `audio-policy` 和 `build`。默认不自动发布。服务器准备、手动发布和回滚步骤见[部署说明](docs/deploy.md)。
