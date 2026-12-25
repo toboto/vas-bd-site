@@ -24,3 +24,7 @@ python3 -B -m unittest discover -s scripts -p 'test_*.py'
 ```
 
 以上命令覆盖构建和发布测试。推送前需开启仓库钩子，另见[录音交接与检查](docs/recordings.md)。具体必需检查以主分支保护设置为准。不上传本地 `out/`、调试缓存、日志或测试样本。
+
+## 查看 PR 检查结果
+
+在 PR 的 Checks 页面查看 `audio-policy` 和 `build`。两项都通过后，仍需等待 @toboto 审批。若检查失败，请先查看失败步骤并修复，避免把日志中的客户信息贴到公开评论中。
