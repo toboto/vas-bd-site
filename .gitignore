@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+.env*
+.DS_Store
+*.tsbuildinfo
+__pycache__/
+
+# Local browser checks
+output/
+.playwright-cli/
+
+# Keep call recordings out of this public repository.
+/public/audio/
+*.mp3
+*.wav
