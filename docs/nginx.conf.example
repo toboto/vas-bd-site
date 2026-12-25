@@ -1,0 +1,23 @@
+# Put this server in the existing http context with mime.types loaded.
+# Configure HTTPS with the existing certificate or Certbot before sharing.
+server {
+    listen 80;
+    server_name bd.akimimi.com;
+    root /data0/htdocs/vas-bd-site/current;
+    index index.html;
+    charset utf-8;
+
+    location / {
+        try_files $uri $uri/ =404;
+        add_header Cache-Control "no-cache";
+    }
+    location /_next/static/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+    location /audio/ {
+        try_files $uri =404;
+        types { audio/mpeg mp3; }
+        add_header Cache-Control "no-cache";
+    }
+}

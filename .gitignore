@@ -10,6 +10,7 @@ __pycache__/
 # Local browser checks
 output/
 .playwright-cli/
+site.zip
 
 # Keep call recordings out of this public repository.
 /public/audio/
